@@ -1,59 +1,44 @@
-# MyWebApp
+Project Task Visualizer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+This is a web application built with Angular and a lightweight Node.js backend.
 
-## Development server
+The app takes two CSV files:
 
-To start a local development server, run:
+1. Activity Properties: List of activities with start and end dates.
+2. Adjacency Matrix: A matrix defining task dependencies (links).
 
-```bash
-ng serve
-```
+The data is parsed and visualized using interactive ECharts components that allow for exploring task timelines, relationships and durations.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+Data
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- The activity-properties.csv file was parsed into task objects, each with `id`, `startDate`, and `endDate`.
 
-```bash
-ng generate component component-name
-```
+- The adjacency-matrix.csv was used to generate links (edges) between tasks, where `matrix[i][j] === 1` means task `i` leads to task `j`.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Data Visualization:
+  - Timeline chart: Shows task durations over time (sorted by StartDate)
+  - Histogram: Groups tasks by duration buckets
+  - Network graph: Visualizes task dependencies ( ability  to filter by Task)
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+Prerequisites
 
-To build the project run:
+- Node.js
+- Angular CLI
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Setup Instructions
 
-## Running unit tests
+1. Clone the repository
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+2. Install dependencies
 
-```bash
-ng test
-```
+3. Start the backend server (node server.js)
 
-## Running end-to-end tests
+4. Start the Angular frontend (npm start / ng serve)
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Frontend will be available at: http://localhost:4200

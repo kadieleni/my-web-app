@@ -1,0 +1,22 @@
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <app-upload/>
+        </div>
+
+        <div class="col-12 mb-4">
+            <app-activity-table [activities]="activitiesSortedById" />
+        </div>
+
+        <div class="col-12 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Data Visualization Graphs</h5>
+                    <app-timeline-chart [activities]="activitiesSortedByStartDate" />
+                    <app-duration-histogram [activities]="activities"/>
+                    <app-relationship-graph [activities]="activities" [links]="links" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

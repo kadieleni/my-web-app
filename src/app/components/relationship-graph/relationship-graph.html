@@ -1,0 +1,8 @@
+@if (activities.length && links.length) {
+<div class="mb-3">
+    <label for="taskFilter">Filter by Activity ID</label>
+    <input id="taskFilter" type="number" class="form-control" [(ngModel)]="filterId" (ngModelChange)="onFilterChange()"
+        placeholder="Enter task ID to filter" />
+</div>
+<div echarts [options]="chartOptions" class="graph-container"></div>
+}

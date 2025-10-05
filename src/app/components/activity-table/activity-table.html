@@ -1,0 +1,31 @@
+<div class="card h-100">
+    <div class="card-body">
+        <h5 class="card-title">Project Tasks</h5>
+        @if (activities.length > 0) {
+        <div class="table-container">
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Duration (Days)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for ( activity of activities; track trackById($index, activity)) {
+                    <tr>
+                        <td>{{ activity.id }}</td>
+                        <td>{{ activity.startDate | date: 'dd-MM-yyyy' }}</td>
+                        <td>{{ activity.endDate | date: 'dd-MM-yyyy' }}</td>
+                        <td>{{ getDuration(activity.startDate, activity.endDate) }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        } @else {
+        <p class="text-muted">No activity data uploaded yet.</p>
+        }
+    </div>
+</div>
